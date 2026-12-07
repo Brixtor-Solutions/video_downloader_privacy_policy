@@ -15,13 +15,29 @@ import {
   Shield
 } from 'lucide-react';
 import { termsContent } from '../content/terms';
-import { APP_NAME, OPERATOR, CONTACT_EMAIL, LAST_UPDATED, LEGAL_DISCLAIMER } from '../content/config';
+import {
+  APP_NAME,
+  PACKAGE_NAME,
+  DEVELOPER_NAME,
+  CONTACT_EMAIL,
+  LAST_UPDATED,
+  LEGAL_DISCLAIMER
+} from '../content/config';
 
 export default function Terms() {
   const [activeSection, setActiveSection] = useState(termsContent.sections[0].id);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    document.title = `Terms & Conditions – ${APP_NAME} (${PACKAGE_NAME}) | ${DEVELOPER_NAME}`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        `Official Terms & Conditions for ${APP_NAME} (${PACKAGE_NAME}), developed and published by ${DEVELOPER_NAME}.`
+      );
+    }
+
     window.scrollTo(0, 0);
 
     const handleScroll = () => {
@@ -120,20 +136,20 @@ export default function Terms() {
                 <span>Binding User Agreement & Disclaimers</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-[#181818] tracking-tight">
-                {termsContent.title}
+                {termsContent.title} — {APP_NAME}
               </h1>
-              <p className="mt-3 text-base sm:text-lg text-[#707070] max-w-2xl leading-relaxed">
+              <p className="mt-3 text-base sm:text-lg text-[#707070] max-w-3xl leading-relaxed">
                 {termsContent.subtitle}
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#707070]">
+              <div className="mt-4 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#707070]">
                 <span className="flex items-center gap-1.5 bg-white border border-[#E2E2E2] px-2.5 py-1 rounded-[8px] font-medium text-[#181818]">
                   <Clock className="w-4 h-4 text-[#707070]" />
                   Last updated: {LAST_UPDATED}
                 </span>
                 <span>•</span>
-                <span>Operator: <strong className="text-[#181818]">{OPERATOR}</strong></span>
+                <span>Developer: <strong className="text-[#181818]">{DEVELOPER_NAME}</strong></span>
                 <span>•</span>
-                <span className="text-[#707070]">Applicable to Android App & Backend Service</span>
+                <span>Package: <code className="font-mono text-xs bg-white border border-[#E2E2E2] px-2 py-0.5 rounded text-[#181818]">{PACKAGE_NAME}</code></span>
               </div>
             </div>
 
@@ -309,7 +325,8 @@ export default function Terms() {
                 <FileText className="w-3.5 h-3.5" />
               </div>
               <span className="font-bold text-[#181818]">{APP_NAME}</span>
-              <span>— Operated by {OPERATOR}</span>
+              <span className="font-mono text-xs">({PACKAGE_NAME})</span>
+              <span>— Developed by {DEVELOPER_NAME}</span>
             </div>
             <div className="flex items-center gap-6 text-sm">
               <Link to="/" className="hover:text-[#FF0000] transition-colors">Home</Link>
@@ -319,7 +336,7 @@ export default function Terms() {
             </div>
           </div>
           <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#707070]">
-            <p>© {new Date().getFullYear()} {OPERATOR}. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {DEVELOPER_NAME}. All rights reserved.</p>
             <p>{LEGAL_DISCLAIMER}</p>
           </div>
         </div>

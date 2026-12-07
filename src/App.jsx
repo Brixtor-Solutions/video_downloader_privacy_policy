@@ -1,34 +1,37 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route, Link, Navigate } from 'react-router-dom';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Terms from './pages/Terms';
 import {
   Shield,
   FileText,
-  Lock,
-  Server,
-  Smartphone,
-  HardDrive,
   CheckCircle2,
   AlertTriangle,
   ArrowRight,
-  ChevronRight,
-  ExternalLink,
   Mail,
-  Clock,
-  Sparkles,
-  HelpCircle
+  Sparkles
 } from 'lucide-react';
 import {
   APP_NAME,
-  OPERATOR,
+  PACKAGE_NAME,
+  DEVELOPER_NAME,
   CONTACT_EMAIL,
   LAST_UPDATED,
-  LEGAL_DISCLAIMER,
-  SUPPORTED_PLATFORMS
+  LEGAL_DISCLAIMER
 } from './content/config';
 
 function HomePage() {
+  useEffect(() => {
+    document.title = `${APP_NAME} (${PACKAGE_NAME}) – Legal Center | ${DEVELOPER_NAME}`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        `Official Privacy Policy and Terms & Conditions for ${APP_NAME} (${PACKAGE_NAME}), developed and published by ${DEVELOPER_NAME}.`
+      );
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#F7F7F7] text-[#181818] flex flex-col selection:bg-red-100 selection:text-red-900">
       {/* Top Advisory Bar */}
@@ -95,7 +98,7 @@ function HomePage() {
           </h1>
 
           <p className="mt-5 text-base sm:text-xl text-[#707070] max-w-3xl mx-auto leading-relaxed">
-            Welcome to the official legal portal for {APP_NAME}, operated by {OPERATOR}. Review our Privacy Policy and Terms of Service to understand our architecture, data handling, and user responsibilities.
+            Welcome to the official legal portal for {APP_NAME} (<span className="font-mono text-sm sm:text-base text-[#181818]">{PACKAGE_NAME}</span>), developed and published by {DEVELOPER_NAME}. Review our Privacy Policy and Terms &amp; Conditions to understand our architecture, SDK integrations, data handling, and user responsibilities.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-[#707070]">
@@ -128,7 +131,7 @@ function HomePage() {
               <span className="text-xs font-bold uppercase tracking-wider text-[#FF0000]">Privacy & Data Governance</span>
               <h2 className="text-2xl font-bold text-[#181818] mt-1">Privacy Policy</h2>
               <p className="text-[#707070] text-sm sm:text-base mt-3 leading-relaxed">
-                Detailed technical disclosure of how URLs and media are handled, temporary server-side conversion using FastAPI and yt-dlp, local storage storage rights, and third-party disclaimers.
+                Detailed technical disclosure of how URLs and media are handled, temporary server-side conversion using FastAPI and yt-dlp, local storage permissions, and third-party SDK disclosures (AdMob &amp; Firebase).
               </p>
 
               <div className="mt-6 space-y-2.5 pt-4 border-t border-[#E2E2E2] text-xs sm:text-sm text-[#707070]">
@@ -142,7 +145,7 @@ function HomePage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D32]" />
-                  <span>Clear rules for AdMob & Firebase Analytics configuration</span>
+                  <span>Clear disclosures for Google AdMob &amp; Firebase SDKs</span>
                 </div>
               </div>
             </div>
@@ -272,23 +275,23 @@ function HomePage() {
           </div>
 
           <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#E2E2E2] shadow-sm">
-            <h3 className="font-bold text-[#181818] text-base">Are you affiliated with YouTube, Instagram, or TikTok?</h3>
+            <h3 className="font-bold text-[#181818] text-base">Are you affiliated with Instagram, Facebook, or TikTok?</h3>
             <p className="mt-2 text-sm text-[#707070] leading-relaxed">
-              No. We are an independent software operator ({OPERATOR}). We are not affiliated with, endorsed by, or sponsored by any third-party media platforms. All platform names and trademarks belong to their respective owners.
+              No. We are an independent developer ({DEVELOPER_NAME}). We are not affiliated with, endorsed by, or sponsored by any third-party media platforms. All platform names and trademarks belong to their respective owners.
             </p>
           </div>
 
           <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#E2E2E2] shadow-sm">
             <h3 className="font-bold text-[#181818] text-base">Do I need to sign up or create an account?</h3>
             <p className="mt-2 text-sm text-[#707070] leading-relaxed">
-              No. {APP_NAME} requires zero registration. We do not store names, passwords, or personal profiles.
+              No. {APP_NAME} ({PACKAGE_NAME}) requires zero registration. We do not store names, passwords, or personal profiles.
             </p>
           </div>
 
           <div className="bg-white p-5 sm:p-6 rounded-[14px] border border-[#E2E2E2] shadow-sm">
-            <h3 className="font-bold text-[#181818] text-base">How can I contact the operator?</h3>
+            <h3 className="font-bold text-[#181818] text-base">How can I contact the developer?</h3>
             <p className="mt-2 text-sm text-[#707070] leading-relaxed">
-              For any questions regarding privacy, legal terms, or technical matters, reach out to {OPERATOR} directly at{' '}
+              For any questions regarding privacy, legal terms, or technical matters, reach out to {DEVELOPER_NAME} directly at{' '}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF0000] font-semibold underline">
                 {CONTACT_EMAIL}
               </a>.
@@ -306,7 +309,8 @@ function HomePage() {
                 <Shield className="w-3.5 h-3.5" />
               </div>
               <span className="font-bold text-[#181818]">{APP_NAME}</span>
-              <span>— Operated by {OPERATOR}</span>
+              <span className="font-mono text-xs">({PACKAGE_NAME})</span>
+              <span>— Developed by {DEVELOPER_NAME}</span>
             </div>
             <div className="flex items-center gap-6 text-sm">
               <Link to="/" className="hover:text-[#FF0000] transition-colors font-semibold text-[#FF0000]">Home</Link>
@@ -316,7 +320,7 @@ function HomePage() {
             </div>
           </div>
           <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#707070]">
-            <p>© {new Date().getFullYear()} {OPERATOR}. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {DEVELOPER_NAME}. All rights reserved.</p>
             <p>{LEGAL_DISCLAIMER}</p>
           </div>
         </div>

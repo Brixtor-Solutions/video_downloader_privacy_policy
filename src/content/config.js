@@ -1,33 +1,40 @@
 export const APP_NAME = "Video Downloader";
 
-export const OPERATOR =
-  import.meta.env.VITE_OPERATOR_NAME || "Brixtor Solutions";
+export const PACKAGE_NAME = "com.brixtor.videodownloader";
 
-export const CONTACT_EMAIL =
-  import.meta.env.VITE_CONTACT_EMAIL ||
-  "brixtorsolutions@gmail.com";
+export const DEVELOPER_NAME = "Brixtor Solutions";
 
-export const LAST_UPDATED = "20 September 2026";
+// Alias kept for backward compatibility across components
+export const OPERATOR = DEVELOPER_NAME;
+
+export const CONTACT_EMAIL = "brixtorsolutions@gmail.com";
+
+export const PRIVACY_POLICY_URL =
+  "https://videodownloaderprivacypolicy.vercel.app/privacy";
+
+export const LAST_UPDATED = "7 December 2026";
 
 export const APP_PLATFORM = "Android (Flutter)";
 
 export const SUPPORTED_PLATFORMS = [
-  "YouTube",
   "Instagram",
   "Facebook",
   "TikTok",
-  "X (formerly Twitter)"
+  "X (formerly Twitter)",
+  "LinkedIn"
 ];
 
 /**
- * Service configuration toggles.
- * These flags allow enabling or disabling disclosures for third-party advertising
- * and analytics SDKs depending on whether they are compiled into the production app.
+ * Service configuration flags reflecting the third-party SDKs actively
+ * compiled and initialized in the Video Downloader (com.brixtor.videodownloader)
+ * Android application.
  */
 export const SERVICES_CONFIG = {
-  enableAdMob: false, // Set to true if Google AdMob is actively compiled into the Flutter app
-  enableFirebaseAnalytics: false, // Set to true if Firebase Analytics is configured
+  enableAdMob: true,
+  enableFirebaseAnalytics: true,
+  enableFirebaseCrashlytics: true,
+  enableFirebaseMessaging: true
 };
 
 export const LEGAL_DISCLAIMER =
-  "Notice: This legal document is published for operational transparency and disclosure purposes regarding the architecture and data processing of the application. It does not constitute formal legal counsel or advice.";
+  "Notice: This legal document is published for transparency and Google Play policy compliance regarding the architecture and data practices of Video Downloader (com.brixtor.videodownloader) by Brixtor Solutions. It does not constitute formal legal advice.";

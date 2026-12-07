@@ -3,31 +3,40 @@ import { Link } from 'react-router-dom';
 import {
   Shield,
   Clock,
-  ArrowLeft,
   Share2,
   Printer,
   ChevronRight,
-  Server,
-  Smartphone,
-  HardDrive,
   FileCheck,
   AlertTriangle,
   Mail,
-  ExternalLink,
   Cpu,
-  Layers,
   ArrowRight,
-  CheckCircle2,
-  Lock
+  CheckCircle2
 } from 'lucide-react';
 import { privacyContent } from '../content/privacy';
-import { APP_NAME, OPERATOR, CONTACT_EMAIL, LAST_UPDATED, LEGAL_DISCLAIMER, SERVICES_CONFIG } from '../content/config';
+import {
+  APP_NAME,
+  PACKAGE_NAME,
+  DEVELOPER_NAME,
+  CONTACT_EMAIL,
+  LAST_UPDATED,
+  LEGAL_DISCLAIMER
+} from '../content/config';
 
 export default function PrivacyPolicy() {
   const [activeSection, setActiveSection] = useState(privacyContent.sections[0].id);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    document.title = `Privacy Policy – ${APP_NAME} (${PACKAGE_NAME}) | ${DEVELOPER_NAME}`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        `Official Privacy Policy for ${APP_NAME} (${PACKAGE_NAME}), developed and published by ${DEVELOPER_NAME}.`
+      );
+    }
+
     window.scrollTo(0, 0);
 
     const handleScroll = () => {
@@ -126,20 +135,24 @@ export default function PrivacyPolicy() {
                 <span>Verified Architecture & Privacy Disclosures</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-[#181818] tracking-tight">
-                {privacyContent.title}
+                {privacyContent.title} — {APP_NAME}
               </h1>
-              <p className="mt-3 text-base sm:text-lg text-[#707070] max-w-2xl leading-relaxed">
+              <p className="mt-3 text-base sm:text-lg text-[#707070] max-w-3xl leading-relaxed">
                 {privacyContent.subtitle}
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#707070]">
+              <div className="mt-4 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#707070]">
                 <span className="flex items-center gap-1.5 bg-white border border-[#E2E2E2] px-2.5 py-1 rounded-[8px] font-medium text-[#181818]">
                   <Clock className="w-4 h-4 text-[#707070]" />
                   Last updated: {LAST_UPDATED}
                 </span>
                 <span>•</span>
-                <span>Operator: <strong className="text-[#181818]">{OPERATOR}</strong></span>
+                <span>Developer: <strong className="text-[#181818]">{DEVELOPER_NAME}</strong></span>
                 <span>•</span>
-                <span className="text-[#707070]">No user accounts required</span>
+                <span>Package: <code className="font-mono text-xs bg-white border border-[#E2E2E2] px-2 py-0.5 rounded text-[#181818]">{PACKAGE_NAME}</code></span>
+                <span>•</span>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF0000] font-medium hover:underline">
+                  {CONTACT_EMAIL}
+                </a>
               </div>
             </div>
 
@@ -215,6 +228,37 @@ export default function PrivacyPolicy() {
 
           {/* Policy Document Body */}
           <article className="lg:col-span-8 xl:col-span-9 space-y-10">
+
+            {/* Explicit App & Developer Identification Summary */}
+            <div className="bg-white rounded-[14px] border border-[#E2E2E2] p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center gap-2.5 text-[#FF0000] font-bold text-sm mb-3">
+                <FileCheck className="w-5 h-5" />
+                <span>Application &amp; Developer Identification</span>
+              </div>
+              <p className="text-sm sm:text-base text-[#181818] leading-relaxed mb-5">
+                This Privacy Policy applies to the <strong>{APP_NAME}</strong> mobile application (<strong>{PACKAGE_NAME}</strong>), developed and published by <strong>{DEVELOPER_NAME}</strong>.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div className="bg-[#F7F7F7] border border-[#E2E2E2] rounded-[10px] px-4 py-3">
+                  <span className="block text-[#707070] text-xs font-medium">Application Name</span>
+                  <span className="font-semibold text-[#181818]">{APP_NAME}</span>
+                </div>
+                <div className="bg-[#F7F7F7] border border-[#E2E2E2] rounded-[10px] px-4 py-3">
+                  <span className="block text-[#707070] text-xs font-medium">Android Package Name</span>
+                  <span className="font-mono font-semibold text-[#181818]">{PACKAGE_NAME}</span>
+                </div>
+                <div className="bg-[#F7F7F7] border border-[#E2E2E2] rounded-[10px] px-4 py-3">
+                  <span className="block text-[#707070] text-xs font-medium">Developer Name</span>
+                  <span className="font-semibold text-[#181818]">{DEVELOPER_NAME}</span>
+                </div>
+                <div className="bg-[#F7F7F7] border border-[#E2E2E2] rounded-[10px] px-4 py-3">
+                  <span className="block text-[#707070] text-xs font-medium">Developer Email</span>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-[#FF0000] hover:underline break-all">
+                    {CONTACT_EMAIL}
+                  </a>
+                </div>
+              </div>
+            </div>
 
             {/* Architecture Spotlight Box */}
             <div className="bg-white rounded-[14px] border border-red-100 p-6 sm:p-8 shadow-sm relative overflow-hidden">
@@ -351,7 +395,8 @@ export default function PrivacyPolicy() {
                 <Shield className="w-3.5 h-3.5" />
               </div>
               <span className="font-bold text-[#181818]">{APP_NAME}</span>
-              <span>— Operated by {OPERATOR}</span>
+              <span className="font-mono text-xs">({PACKAGE_NAME})</span>
+              <span>— Developed by {DEVELOPER_NAME}</span>
             </div>
             <div className="flex items-center gap-6 text-sm">
               <Link to="/" className="hover:text-[#FF0000] transition-colors">Home</Link>
@@ -361,7 +406,7 @@ export default function PrivacyPolicy() {
             </div>
           </div>
           <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#707070]">
-            <p>© {new Date().getFullYear()} {OPERATOR}. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {DEVELOPER_NAME}. All rights reserved.</p>
             <p>{LEGAL_DISCLAIMER}</p>
           </div>
         </div>
