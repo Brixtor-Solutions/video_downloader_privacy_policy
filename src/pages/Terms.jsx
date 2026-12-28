@@ -5,8 +5,6 @@ import {
   Clock,
   Share2,
   Printer,
-  ChevronRight,
-  AlertTriangle,
   Mail,
   CheckCircle2,
   ArrowRight,
@@ -20,8 +18,7 @@ import {
   PACKAGE_NAME,
   DEVELOPER_NAME,
   CONTACT_EMAIL,
-  LAST_UPDATED,
-  LEGAL_DISCLAIMER
+  LAST_UPDATED
 } from '../content/config';
 
 export default function Terms() {
@@ -71,23 +68,6 @@ export default function Terms() {
 
   return (
     <div className="min-h-screen bg-[#F7F7F7] text-[#181818] flex flex-col selection:bg-red-100 selection:text-red-900">
-      {/* Top Advisory Bar */}
-      <div className="bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-900">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-            <span className="font-medium">Transparency Notice:</span>
-            <span>{LEGAL_DISCLAIMER}</span>
-          </div>
-          <Link
-            to="/privacy"
-            className="hidden sm:inline-flex items-center gap-1 font-semibold text-amber-900 hover:text-amber-950 underline shrink-0"
-          >
-            View Privacy Policy <ChevronRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </div>
-
       {/* Main Header / Navbar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E2E2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -105,13 +85,7 @@ export default function Terms() {
 
           <nav className="flex items-center gap-2 sm:gap-4">
             <Link
-              to="/"
-              className="text-sm font-medium text-[#707070] hover:text-[#FF0000] px-3 py-1.5 rounded-[14px] hover:bg-black/5 transition-colors"
-            >
-              Home
-            </Link>
-            <Link
-              to="/privacy"
+              to="/privacy-policy"
               className="text-sm font-medium text-[#707070] hover:text-[#FF0000] px-3 py-1.5 rounded-[14px] hover:bg-black/5 transition-colors"
             >
               Privacy Policy
@@ -304,7 +278,7 @@ export default function Terms() {
                 </p>
               </div>
               <Link
-                to="/privacy"
+                to="/privacy-policy"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FF0000] hover:bg-red-700 text-white font-semibold text-sm rounded-[14px] transition-colors shrink-0 shadow-sm"
               >
                 <span>Read Privacy Policy</span>
@@ -329,15 +303,14 @@ export default function Terms() {
               <span>— Developed by {DEVELOPER_NAME}</span>
             </div>
             <div className="flex items-center gap-6 text-sm">
-              <Link to="/" className="hover:text-[#FF0000] transition-colors">Home</Link>
-              <Link to="/privacy" className="hover:text-[#FF0000] transition-colors">Privacy Policy</Link>
+              <Link to="/privacy-policy" className="hover:text-[#FF0000] transition-colors">Privacy Policy</Link>
               <Link to="/terms" className="hover:text-[#FF0000] transition-colors font-semibold text-[#FF0000]">Terms & Conditions</Link>
               <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#FF0000] transition-colors">Contact</a>
             </div>
           </div>
           <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#707070]">
             <p>© {new Date().getFullYear()} {DEVELOPER_NAME}. All rights reserved.</p>
-            <p>{LEGAL_DISCLAIMER}</p>
+            <p>Terms & Conditions for {APP_NAME} ({PACKAGE_NAME})</p>
           </div>
         </div>
       </footer>

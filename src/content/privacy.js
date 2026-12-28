@@ -11,7 +11,7 @@ import {
 
 export const privacyContent = {
   title: "Privacy Policy",
-  subtitle: `This Privacy Policy applies to the ${APP_NAME} mobile application (${PACKAGE_NAME}), developed and published by ${DEVELOPER_NAME}.`,
+  subtitle: `This Privacy Policy is the official privacy policy for the ${APP_NAME} Android application (${PACKAGE_NAME}), developed and published by ${DEVELOPER_NAME}. It explains how ${APP_NAME} collects, uses, stores, and shares user and device data, and the types of parties that receive that data.`,
   lastUpdated: LAST_UPDATED,
   appName: APP_NAME,
   packageName: PACKAGE_NAME,
@@ -63,7 +63,7 @@ export const privacyContent = {
         `Android Package Name: ${PACKAGE_NAME}`,
         `Developer / Publisher: ${DEVELOPER_NAME}`,
         `Developer Contact Email: ${CONTACT_EMAIL}`,
-        `${DEVELOPER_NAME} is committed to transparent and accurate disclosures about how ${APP_NAME} operates, what technical data is processed, and which third-party SDKs are integrated into the Android application.`
+        `This Privacy Policy applies specifically to ${APP_NAME} (${PACKAGE_NAME}) and covers user privacy for that app. ${DEVELOPER_NAME} is the developer named for this application. Privacy questions can be sent to ${CONTACT_EMAIL}.`
       ]
     },
     {
@@ -180,7 +180,7 @@ export const privacyContent = {
       title: "10. Data Sharing with Third Parties",
       content: [
         `${DEVELOPER_NAME} does not sell, rent, or trade your personal information to data brokers.`,
-        `Technical or diagnostic data is shared only in the following limited circumstances:`
+        `User and device data is shared only with the following types of parties, and only for the purposes described in this Privacy Policy:`
       ],
       list: [
         `Google LLC (AdMob & Firebase): Advertising, analytics, crash diagnostics, and push messaging data processed directly by the Google Mobile Ads and Firebase SDKs.`,

@@ -8,30 +8,25 @@ const distDir = path.join(rootDir, 'dist');
 const ssrDir = path.join(rootDir, 'dist-ssr');
 const baseUrl = 'https://videodownloaderprivacypolicy.vercel.app';
 
+const privacyTitle =
+  'Privacy Policy – Video Downloader (com.brixtor.videodownloader) | Brixtor Solutions';
+const privacyDescription =
+  'Privacy Policy for the Video Downloader mobile application (com.brixtor.videodownloader), developed and published by Brixtor Solutions. This page explains how the app collects, uses, and shares user and device data.';
+
 const routes = [
   {
     path: '/',
     outFile: 'index.html',
-    title: 'Video Downloader (com.brixtor.videodownloader) – Legal Center | Brixtor Solutions',
-    description:
-      'Official Privacy Policy and Terms & Conditions for Video Downloader (com.brixtor.videodownloader), developed and published by Brixtor Solutions.',
-    canonical: `${baseUrl}/`
-  },
-  {
-    path: '/privacy',
-    outFile: 'privacy.html',
-    title: 'Privacy Policy – Video Downloader (com.brixtor.videodownloader) | Brixtor Solutions',
-    description:
-      'Privacy Policy for the Video Downloader mobile application (com.brixtor.videodownloader), developed and published by Brixtor Solutions.',
-    canonical: `${baseUrl}/privacy`
+    title: privacyTitle,
+    description: privacyDescription,
+    canonical: `${baseUrl}/privacy-policy`
   },
   {
     path: '/privacy-policy',
     outFile: 'privacy-policy.html',
-    title: 'Privacy Policy – Video Downloader (com.brixtor.videodownloader) | Brixtor Solutions',
-    description:
-      'Privacy Policy for the Video Downloader mobile application (com.brixtor.videodownloader), developed and published by Brixtor Solutions.',
-    canonical: `${baseUrl}/privacy`
+    title: privacyTitle,
+    description: privacyDescription,
+    canonical: `${baseUrl}/privacy-policy`
   },
   {
     path: '/terms',

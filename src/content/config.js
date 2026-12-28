@@ -10,9 +10,9 @@ export const OPERATOR = DEVELOPER_NAME;
 export const CONTACT_EMAIL = "brixtorsolutions@gmail.com";
 
 export const PRIVACY_POLICY_URL =
-  "https://videodownloaderprivacypolicy.vercel.app/privacy";
+  "https://videodownloaderprivacypolicy.vercel.app/privacy-policy";
 
-export const LAST_UPDATED = "7 December 2026";
+export const LAST_UPDATED = "28 December 2026";
 
 export const APP_PLATFORM = "Android (Flutter)";
 
@@ -36,5 +36,3 @@ export const SERVICES_CONFIG = {
   enableFirebaseMessaging: true
 };
 
-export const LEGAL_DISCLAIMER =
-  "Notice: This legal document is published for transparency and Google Play policy compliance regarding the architecture and data practices of Video Downloader (com.brixtor.videodownloader) by Brixtor Solutions. It does not constitute formal legal advice.";

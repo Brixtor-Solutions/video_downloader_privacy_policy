@@ -4,8 +4,6 @@ import {
   Shield,
   Clock,
   Share2,
-  Printer,
-  ChevronRight,
   FileCheck,
   AlertTriangle,
   Mail,
@@ -19,8 +17,7 @@ import {
   PACKAGE_NAME,
   DEVELOPER_NAME,
   CONTACT_EMAIL,
-  LAST_UPDATED,
-  LEGAL_DISCLAIMER
+  LAST_UPDATED
 } from '../content/config';
 
 export default function PrivacyPolicy() {
@@ -64,53 +61,26 @@ export default function PrivacyPolicy() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   return (
     <div className="min-h-screen bg-[#F7F7F7] text-[#181818] flex flex-col selection:bg-red-100 selection:text-red-900">
-      {/* Top Advisory Bar */}
-      <div className="bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-900">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-            <span className="font-medium">Transparency Notice:</span>
-            <span>{LEGAL_DISCLAIMER}</span>
-          </div>
-          <Link
-            to="/terms"
-            className="hidden sm:inline-flex items-center gap-1 font-semibold text-amber-900 hover:text-amber-950 underline shrink-0"
-          >
-            View Terms & Conditions <ChevronRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </div>
-
       {/* Main Header / Navbar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E2E2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link to="/" className="flex items-center gap-2.5 group">
+            <Link to="/privacy-policy" className="flex items-center gap-2.5 group">
               <div className="w-10 h-10 rounded-[14px] bg-[#FF0000] flex items-center justify-center text-white shadow-md shadow-red-500/20 group-hover:scale-105 transition-transform">
                 <Shield className="w-5 h-5" />
               </div>
               <div>
                 <span className="font-bold text-[#181818] text-lg leading-tight block">{APP_NAME}</span>
-                <span className="text-xs text-[#707070] block">Legal & Privacy Portal</span>
+                <span className="text-xs text-[#707070] block">Privacy Policy</span>
               </div>
             </Link>
           </div>
 
           <nav className="flex items-center gap-2 sm:gap-4">
             <Link
-              to="/"
-              className="text-sm font-medium text-[#707070] hover:text-[#FF0000] px-3 py-1.5 rounded-[14px] hover:bg-black/5 transition-colors"
-            >
-              Home
-            </Link>
-            <Link
-              to="/privacy"
+              to="/privacy-policy"
               className="text-sm font-medium text-[#FF0000] bg-red-50 px-3 py-1.5 rounded-[14px]"
             >
               Privacy Policy
@@ -130,13 +100,10 @@ export default function PrivacyPolicy() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-[#2E7D32] border border-emerald-200 mb-4">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Verified Architecture & Privacy Disclosures</span>
-              </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-[#181818] tracking-tight">
-                {privacyContent.title} — {APP_NAME}
+                Privacy Policy
               </h1>
+              <p className="mt-2 text-lg font-semibold text-[#181818]">{APP_NAME}</p>
               <p className="mt-3 text-base sm:text-lg text-[#707070] max-w-3xl leading-relaxed">
                 {privacyContent.subtitle}
               </p>
@@ -165,14 +132,6 @@ export default function PrivacyPolicy() {
               >
                 <Share2 className="w-4 h-4" />
                 <span>{copied ? 'Copied!' : 'Share'}</span>
-              </button>
-              <button
-                onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#181818] bg-white border border-[#E2E2E2] rounded-[14px] hover:bg-[#F7F7F7] transition-colors shadow-sm"
-                title="Print or export to PDF"
-              >
-                <Printer className="w-4 h-4" />
-                <span>Print / PDF</span>
               </button>
             </div>
           </div>
@@ -273,7 +232,7 @@ export default function PrivacyPolicy() {
                   How {APP_NAME} Operates Behind the Scenes
                 </h3>
                 <p className="mt-2 text-sm text-[#707070] leading-relaxed">
-                  To provide full transparency, the diagram below outlines the exact technical pipeline from the moment you submit a link to when the media is saved on your device.
+                  The diagram below outlines the technical pipeline from the moment you submit a link to when the media is saved on your device.
                 </p>
 
                 {/* Pipeline Flow Steps */}
@@ -399,15 +358,14 @@ export default function PrivacyPolicy() {
               <span>— Developed by {DEVELOPER_NAME}</span>
             </div>
             <div className="flex items-center gap-6 text-sm">
-              <Link to="/" className="hover:text-[#FF0000] transition-colors">Home</Link>
-              <Link to="/privacy" className="hover:text-[#FF0000] transition-colors font-semibold text-[#FF0000]">Privacy Policy</Link>
+              <Link to="/privacy-policy" className="hover:text-[#FF0000] transition-colors font-semibold text-[#FF0000]">Privacy Policy</Link>
               <Link to="/terms" className="hover:text-[#FF0000] transition-colors">Terms & Conditions</Link>
               <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#FF0000] transition-colors">Contact</a>
             </div>
           </div>
           <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#707070]">
             <p>© {new Date().getFullYear()} {DEVELOPER_NAME}. All rights reserved.</p>
-            <p>{LEGAL_DISCLAIMER}</p>
+            <p>Privacy Policy for {APP_NAME} ({PACKAGE_NAME})</p>
           </div>
         </div>
       </footer>

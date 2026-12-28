@@ -28,9 +28,9 @@ src/
 
 | Route | Description |
 | :--- | :--- |
-| `/` | Legal portal homepage with summary cards and architecture flow |
-| `/privacy` | Complete Privacy Policy document |
-| `/privacy-policy` | Alias for Privacy Policy (for store listing compliance) |
+| `/` | Privacy Policy |
+| `/privacy-policy` | Official Privacy Policy endpoint for the Google Play store listing |
+| `/privacy` | Redirects to `/privacy-policy` |
 | `/terms` | Complete Terms & Conditions document |
 | `/terms-and-conditions` | Alias for Terms & Conditions |
 
@@ -104,6 +104,14 @@ npm run preview
 
 ---
 
-## 📄 License & Transparency Notice
+## Google Play privacy policy URL
 
-This portal is maintained by **Brixtor Solutions** (`brixtorsolutions@gmail.com`). All documents are provided for architectural transparency and disclosure purposes and do not constitute formal legal counsel.
+Use one of these public HTTPS URLs in Play Console and in the app:
+
+- `https://videodownloaderprivacypolicy.vercel.app/privacy-policy`
+
+This is the official non-editable Privacy Policy webpage for Video Downloader (`com.brixtor.videodownloader`) by Brixtor Solutions.
+
+## Contact
+
+This portal is maintained by **Brixtor Solutions** (`brixtorsolutions@gmail.com`).
